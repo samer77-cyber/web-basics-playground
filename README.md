@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <div align="center">
 
 # 🚀 رحلتي في تعلّم تطوير الويب
@@ -47,3 +48,6 @@
 صُنع بشغف بواسطة [Samer](https://github.com/samer77-cyber) 💙
 
 </div>
+=======
+This repository contains my first projects as I learn web development. Each folder is a small project that helped me practice a new skill.
+>>>>>>> d49e8e19e6e8f4c9ae445231567c018da63552c8

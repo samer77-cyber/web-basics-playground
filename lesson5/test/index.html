@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lesson 5 - HTML Forms</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            background-color: #f1f5f9;
+            color: #1e293b;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 35px;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 8px 14px;
+            background-color: #e0e7ff;
+            color: #4338ca;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        h1 {
+            margin: 18px 0 10px;
+            font-size: 34px;
+        }
+
+        .description {
+            margin-bottom: 30px;
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .section {
+            margin-bottom: 20px;
+            padding: 25px;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+        }
+
+        .section h2 {
+            margin: 0 0 20px;
+            font-size: 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .text-input {
+            width: 100%;
+            min-height: 46px;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background-color: white;
+            color: #1e293b;
+            font: inherit;
+        }
+
+        input:focus-visible {
+            outline: 3px solid #c7d2fe;
+            outline-offset: 2px;
+        }
+
+        input[type="color"] {
+            width: 100%;
+            height: 46px;
+            padding: 4px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background-color: white;
+            cursor: pointer;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: #4f46e5;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .checkbox-group input {
+            width: 18px;
+            height: 18px;
+            accent-color: #4f46e5;
+        }
+
+        .image-section {
+            text-align: center;
+        }
+
+        .image-section p {
+            color: #64748b;
+        }
+
+        .submit-image {
+            width: 100px;
+            height: 100px;
+            border: 4px solid #e0e7ff;
+            border-radius: 50%;
+            object-fit: cover;
+            cursor: pointer;
+        }
+
+        .submit-image:hover {
+            border-color: #4f46e5;
+        }
+
+        .footer {
+            margin: 25px 0 0;
+            color: #64748b;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px 10px;
+            }
+
+            .container {
+                padding: 22px 16px;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+
+            .section {
+                padding: 18px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+        <span class="badge">Lesson 05</span>
+
+        <h1>HTML Form Inputs</h1>
+
+        <p class="description">
+            Explore different types of inputs in HTML forms.
+        </p>
+
+        <!-- Form for practice -->
+        <form onsubmit="return false;">
+
+            <!-- Personal information -->
+            <section class="section">
+                <h2>Personal Information</h2>
+
+                <div class="grid">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input
+                            class="text-input"
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Enter your name"
+                            autofocus
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input
+                            class="text-input"
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input
+                            class="text-input"
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="number">Number</label>
+                        <input
+                            class="text-input"
+                            type="number"
+                            id="number"
+                            name="number"
+                            placeholder="Enter a number"
+                        >
+                    </div>
+                </div>
+
+                <div class="checkbox-group">
+                    <input
+                        type="checkbox"
+                        id="male"
+                        name="male"
+                    >
+                    <label for="male">Male</label>
+                </div>
+            </section>
+
+            <!-- Date, time and file -->
+            <section class="section">
+                <h2>Date, Time &amp; File</h2>
+
+                <div class="grid">
+                    <div class="form-group">
+                        <label for="birthdate">Date of birth</label>
+                        <input
+                            class="text-input"
+                            type="text"
+                            id="birthdate"
+                            name="birthdate"
+                            placeholder="DD/MM/YYYY"
+                            inputmode="numeric"
+                            dir="ltr"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="datetime">Date and time</label>
+                        <input
+                            class="text-input"
+                            type="text"
+                            id="datetime"
+                            name="datetime"
+                            placeholder="DD/MM/YYYY HH:MM"
+                            dir="ltr"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="file">Choose a file</label>
+                        <input
+                            class="text-input"
+                            type="file"
+                            id="file"
+                            name="file"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="color">Choose a color</label>
+                        <input
+                            type="color"
+                            id="color"
+                            name="color"
+                            value="#4f46e5"
+                        >
+                    </div>
+                </div>
+            </section>
+
+            <!-- Range and search -->
+            <section class="section">
+                <h2>Range &amp; Search</h2>
+
+                <div class="grid">
+                    <div class="form-group">
+                        <label for="range">Choose a value</label>
+                        <input
+                            type="range"
+                            id="range"
+                            name="range"
+                            min="0"
+                            max="100"
+                            value="50"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="search">Search</label>
+                        <input
+                            class="text-input"
+                            type="search"
+                            id="search"
+                            name="search"
+                            placeholder="Search for anything"
+                        >
+                    </div>
+                </div>
+            </section>
+
+            <!-- Image input -->
+            <section class="section image-section">
+                <h2>Image Input</h2>
+
+                <p>Click the image to try the image button.</p>
+
+                <input
+                    class="submit-image"
+                    type="image"
+                    src="https://avatars.githubusercontent.com/u/110938732?v=4"
+                    alt="Submit the form"
+                    width="100"
+                    height="100"
+                >
+            </section>
+        </form>
+
+        <p class="footer">
+            Practice makes progress ✨
+        </p>
+    </main>
+</body>
+</html>

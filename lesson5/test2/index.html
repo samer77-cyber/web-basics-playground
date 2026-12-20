@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lesson 5 | Form Challenge</title>
+
+    <style>
+        /* =========================
+           GENERAL STYLES
+        ========================= */
+
+        :root {
+            --accent: #8b5cf6;
+            --blue: #38bdf8;
+            --text: #f8fafc;
+            --muted: #a6b4cd;
+            --border: rgba(255, 255, 255, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 40px 18px;
+            overflow-x: hidden;
+            background:
+                radial-gradient(circle at 10% 10%, #39216e 0%, transparent 32%),
+                radial-gradient(circle at 90% 20%, #12456a 0%, transparent 30%),
+                radial-gradient(circle at 50% 90%, #291b55 0%, transparent 35%),
+                #080d1c;
+            color: var(--text);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        button,
+        input,
+        label {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Decorative background circles */
+
+        .glow {
+            position: fixed;
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.18;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .glow-one {
+            top: 10%;
+            left: -100px;
+            background: #a855f7;
+        }
+
+        .glow-two {
+            right: -100px;
+            bottom: 10%;
+            background: #06b6d4;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1050px;
+            margin: 0 auto;
+        }
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        .hero {
+            margin-bottom: 28px;
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 16px;
+            border: 1px solid rgba(167, 139, 250, 0.35);
+            border-radius: 50px;
+            background: rgba(139, 92, 246, 0.12);
+            color: #d8c8ff;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .badge-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #a78bfa;
+            box-shadow: 0 0 12px #a78bfa;
+        }
+
+        h1 {
+            margin: 20px 0 12px;
+            font-size: clamp(38px, 7vw, 70px);
+            line-height: 1.05;
+            letter-spacing: -2px;
+        }
+
+        .gradient-text {
+            color: #bca5ff;
+            background: linear-gradient(90deg, #c4b5fd, #8b5cf6, #38bdf8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            max-width: 560px;
+            margin: 0 auto;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        /* =========================
+           MAIN CARD
+        ========================= */
+
+        .card {
+            padding: 32px;
+            border: 1px solid var(--border);
+            border-radius: 26px;
+            background: rgba(15, 23, 42, 0.82);
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(18px);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card-top h2 {
+            margin: 0 0 7px;
+            font-size: 23px;
+        }
+
+        .card-top p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .lesson-number {
+            display: grid;
+            place-items: center;
+            width: 56px;
+            height: 56px;
+            flex-shrink: 0;
+            border: 1px solid rgba(139, 92, 246, 0.45);
+            border-radius: 16px;
+            background: rgba(139, 92, 246, 0.15);
+            color: #ddd6fe;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        /* Progress bar */
+
+        .progress-area {
+            margin: 25px 0 30px;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 10px;
+            color: #dbeafe;
+            font-size: 13px;
+        }
+
+        .progress-track {
+            height: 8px;
+            overflow: hidden;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, var(--accent), var(--blue));
+            transition: width 0.3s ease;
+        }
+
+        /* =========================
+           FORM SECTIONS
+        ========================= */
+
+        .form-section {
+            margin-top: 25px;
+            padding: 25px;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.025);
+            transition: border-color 0.3s ease;
+        }
+
+        .form-section:hover {
+            border-color: rgba(167, 139, 250, 0.35);
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .section-icon {
+            display: grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+            border-radius: 13px;
+            background: rgba(139, 92, 246, 0.15);
+            font-size: 20px;
+        }
+
+        .section-heading h3 {
+            margin: 0 0 5px;
+            font-size: 17px;
+        }
+
+        .section-heading p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            min-width: 0;
+        }
+
+        .field label,
+        .field-title {
+            color: #e2e8f0;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .input {
+            width: 100%;
+            min-height: 50px;
+            padding: 13px 15px;
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            border-radius: 11px;
+            background: rgba(8, 15, 32, 0.75);
+            color: white;
+            transition: border-color 0.25s, box-shadow 0.25s;
+        }
+
+        .input::placeholder {
+            color: #71819d;
+        }
+
+        .input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.18);
+        }
+
+        input:focus-visible,
+        button:focus-visible {
+            outline: 3px solid #c4b5fd;
+            outline-offset: 3px;
+        }
+
+        .hint {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        /* Password */
+
+        .password-wrap {
+            position: relative;
+        }
+
+        .password-wrap .input {
+            padding-right: 75px;
+        }
+
+        .show-password {
+            position: absolute;
+            top: 50%;
+            right: 10px;
+            transform: translateY(-50%);
+            padding: 7px 10px;
+            border: 0;
+            border-radius: 7px;
+            background: rgba(139, 92, 246, 0.15);
+            color: #ddd6fe;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* Checkbox */
+
+        .check-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 22px;
+            color: #e2e8f0;
+            font-size: 14px;
+        }
+
+        .check-box input {
+            width: 19px;
+            height: 19px;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+
+        .check-box label {
+            cursor: pointer;
+        }
+
+        /* Color and range */
+
+        .color-input {
+            width: 100%;
+            height: 50px;
+            padding: 5px;
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            border-radius: 11px;
+            background: rgba(8, 15, 32, 0.75);
+            cursor: pointer;
+        }
+
+        .range-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .range-value {
+            min-width: 38px;
+            padding: 5px 8px;
+            border-radius: 8px;
+            background: rgba(139, 92, 246, 0.2);
+            color: #e9d5ff;
+            text-align: center;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .range-input {
+            width: 100%;
+            margin: 12px 0;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+
+        .range-labels {
+            display: flex;
+            justify-content: space-between;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* File input */
+
+        .file-input {
+            padding: 10px;
+        }
+
+        .file-input::file-selector-button {
+            margin-right: 12px;
+            padding: 8px 12px;
+            border: 0;
+            border-radius: 7px;
+            background: #7c3aed;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Image button */
+
+        .image-area {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .image-button {
+            width: 84px;
+            height: 84px;
+            padding: 3px;
+            border: 2px solid var(--accent);
+            border-radius: 50%;
+            background: #0f172a;
+            object-fit: cover;
+            cursor: pointer;
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .image-button:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 25px rgba(139, 92, 246, 0.45);
+        }
+
+        .image-info h4 {
+            margin: 0 0 7px;
+            font-size: 15px;
+        }
+
+        .image-info p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* Buttons */
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 26px;
+        }
+
+        .button {
+            min-height: 50px;
+            padding: 13px 22px;
+            border: 0;
+            border-radius: 11px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        .button-primary {
+            flex: 1;
+            background: linear-gradient(100deg, var(--accent), #2563eb);
+            color: white;
+        }
+
+        .button-secondary {
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+        }
+
+        .message {
+            min-height: 22px;
+            margin: 16px 0 0;
+            color: #a7f3d0;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        footer {
+            padding: 25px 0 5px;
+            color: #91a1bd;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 650px) {
+            body {
+                padding: 25px 12px;
+            }
+
+            .card {
+                padding: 20px;
+                border-radius: 20px;
+            }
+
+            .form-section {
+                padding: 18px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            h1 {
+                letter-spacing: -1px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="glow glow-one" aria-hidden="true"></div>
+    <div class="glow glow-two" aria-hidden="true"></div>
+
+    <main class="container">
+        <header class="hero">
+            <span class="badge">
+                <span class="badge-dot"></span>
+                HTML &amp; CSS CHALLENGE
+            </span>
+
+            <h1>
+                Level Up Your <br>
+                <span class="gradient-text">Form Skills.</span>
+            </h1>
+
+            <p>
+                Explore HTML inputs with a modern design and a little
+                JavaScript magic.
+            </p>
+        </header>
+
+        <div class="card">
+            <div class="card-top">
+                <div>
+                    <h2>Interactive Form</h2>
+                    <p>Fill in the fields and explore the features.</p>
+                </div>
+
+                <div class="lesson-number">05</div>
+            </div>
+
+            <div class="progress-area">
+                <div class="progress-text">
+                    <span>Fields completed</span>
+                    <span id="progressText">0 / 5</span>
+                </div>
+
+                <div
+                    class="progress-track"
+                    role="progressbar"
+                    aria-label="Fields completed"
+                    aria-valuemin="0"
+                    aria-valuemax="5"
+                    aria-valuenow="0"
+                    id="progressTrack"
+                >
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+            </div>
+
+            <form id="challengeForm">
+                <!-- PERSONAL INFORMATION -->
+
+                <section class="form-section">
+                    <div class="section-heading">
+                        <div class="section-icon" aria-hidden="true">👤</div>
+
+                        <div>
+                            <h3>Personal Information</h3>
+                            <p>Let's start with the basics.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid">
+                        <div class="field">
+                            <label for="name">Full name</label>
+
+                            <input
+                                class="input progress-field"
+                                type="text"
+                                id="name"
+                                name="name"
+                                placeholder="Enter your name"
+                                autocomplete="name"
+                                autofocus
+                            >
+                        </div>
+
+                        <div class="field">
+                            <label for="email">Email address</label>
+
+                            <input
+                                class="input progress-field"
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="example@email.com"
+                                autocomplete="email"
+                            >
+                        </div>
+
+                        <div class="field">
+                            <label for="password">Password</label>
+
+                            <div class="password-wrap">
+                                <input
+                                    class="input progress-field"
+                                    type="password"
+                                    id="password"
+                                    name="password"
+                                    placeholder="Enter a password"
+                                    autocomplete="new-password"
+                                >
+
+                                <button
+                                    class="show-password"
+                                    type="button"
+                                    id="togglePassword"
+                                    aria-label="Show password"
+                                >
+                                    Show
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="number">Favorite number</label>
+
+                            <input
+                                class="input"
+                                type="number"
+                                id="number"
+                                name="number"
+                                placeholder="Choose a number"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="check-box">
+                        <input type="checkbox" id="male" name="male">
+                        <label for="male">Male</label>
+                    </div>
+                </section>
+
+                <!-- DATE AND FILE -->
+
+                <section class="form-section">
+                    <div class="section-heading">
+                        <div class="section-icon" aria-hidden="true">📅</div>
+
+                        <div>
+                            <h3>Date, Time &amp; File</h3>
+                            <p>Add a few more details.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid">
+                        <div class="field">
+                            <label for="birthdate">Date of birth</label>
+
+                            <input
+                                class="input progress-field"
+                                type="text"
+                                id="birthdate"
+                                name="birthdate"
+                                placeholder="DD/MM/YYYY"
+                                inputmode="numeric"
+                                dir="ltr"
+                            >
+
+                            <span class="hint">Example: 18/07/2004</span>
+                        </div>
+
+                        <div class="field">
+                            <label for="datetime">Date and time</label>
+
+                            <input
+                                class="input"
+                                type="text"
+                                id="datetime"
+                                name="datetime"
+                                placeholder="DD/MM/YYYY HH:MM"
+                                dir="ltr"
+                            >
+
+                            <span class="hint">Example: 18/07/2004 14:30</span>
+                        </div>
+
+                        <div class="field">
+                            <label for="file">Choose a file</label>
+
+                            <input
+                                class="input file-input progress-field"
+                                type="file"
+                                id="file"
+                                name="file"
+                            >
+
+                            <span class="hint" id="fileName">
+                                No file selected yet.
+                            </span>
+                        </div>
+
+                        <div class="field">
+                            <label for="color">Choose your theme color</label>
+
+                            <input
+                                class="color-input"
+                                type="color"
+                                id="color"
+                                name="color"
+                                value="#8b5cf6"
+                            >
+
+                            <span class="hint">
+                                Pick a color and watch the design change.
+                            </span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- RANGE AND SEARCH -->
+
+                <section class="form-section">
+                    <div class="section-heading">
+                        <div class="section-icon" aria-hidden="true">🎛️</div>
+
+                        <div>
+                            <h3>Range &amp; Search</h3>
+                            <p>Try the interactive controls.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid">
+                        <div class="field">
+                            <div class="range-heading">
+                                <label for="range">Choose a value</label>
+                                <output class="range-value" id="rangeValue" for="range">
+                                    50
+                                </output>
+                            </div>
+
+                            <input
+                                class="range-input"
+                                type="range"
+                                id="range"
+                                name="range"
+                                min="0"
+                                max="100"
+                                value="50"
+                            >
+
+                            <div class="range-labels">
+                                <span>0</span>
+                                <span>100</span>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="search">Search</label>
+
+                            <input
+                                class="input"
+                                type="search"
+                                id="search"
+                                name="search"
+                                placeholder="Search for anything..."
+                            >
+
+                            <span class="hint">
+                                A simple example of a search input.
+                            </span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- IMAGE INPUT -->
+
+                <section class="form-section">
+                    <div class="section-heading">
+                        <div class="section-icon" aria-hidden="true">🖼️</div>
+
+                        <div>
+                            <h3>Image Input</h3>
+                            <p>An image can also work as a submit button.</p>
+                        </div>
+                    </div>
+
+                    <div class="image-area">
+                        <input
+                            class="image-button"
+                            type="image"
+                            src="https://avatars.githubusercontent.com/u/110938732?v=4"
+                            alt="Submit the form"
+                            width="84"
+                            height="84"
+                        >
+
+                        <div class="image-info">
+                            <h4>Click the image</h4>
+                            <p>Try submitting the form using this image.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="actions">
+                    <button class="button button-primary" type="submit">
+                        Submit Form ✨
+                    </button>
+
+                    <button class="button button-secondary" type="reset">
+                        Reset
+                    </button>
+                </div>
+
+                <p class="message" id="message" role="status"></p>
+            </form>
+        </div>
+
+        <footer>
+            Made with HTML, CSS &amp; JavaScript 💜
+        </footer>
+    </main>
+
+    <script>
+        // Get elements from the page
+        const form = document.getElementById("challengeForm");
+        const progressFields = document.querySelectorAll(".progress-field");
+        const progressBar = document.getElementById("progressBar");
+        const progressText = document.getElementById("progressText");
+        const progressTrack = document.getElementById("progressTrack");
+        const password = document.getElementById("password");
+        const togglePassword = document.getElementById("togglePassword");
+        const range = document.getElementById("range");
+        const rangeValue = document.getElementById("rangeValue");
+        const color = document.getElementById("color");
+        const file = document.getElementById("file");
+        const fileName = document.getElementById("fileName");
+        const message = document.getElementById("message");
+
+        // Update the progress bar
+        function updateProgress() {
+            let completed = 0;
+
+            progressFields.forEach(function (field) {
+                if (field.type === "file") {
+                    if (field.files.length > 0) {
+                        completed++;
+                    }
+                } else if (field.value.trim() !== "") {
+                    completed++;
+                }
+            });
+
+            const total = progressFields.length;
+            const percentage = (completed / total) * 100;
+
+            progressBar.style.width = percentage + "%";
+            progressText.textContent = completed + " / " + total;
+            progressTrack.setAttribute("aria-valuenow", completed);
+        }
+
+        progressFields.forEach(function (field) {
+            field.addEventListener("input", updateProgress);
+            field.addEventListener("change", updateProgress);
+        });
+
+        // Show or hide the password
+        togglePassword.addEventListener("click", function () {
+            const isHidden = password.type === "password";
+
+            password.type = isHidden ? "text" : "password";
+            togglePassword.textContent = isHidden ? "Hide" : "Show";
+            togglePassword.setAttribute(
+                "aria-label",
+                isHidden ? "Hide password" : "Show password"
+            );
+        });
+
+        // Show the current range value
+        range.addEventListener("input", function () {
+            rangeValue.textContent = range.value;
+        });
+
+        // Change the accent color
+        color.addEventListener("input", function () {
+            document.documentElement.style.setProperty("--accent", color.value);
+        });
+
+        // Show the selected file name
+        file.addEventListener("change", function () {
+            if (file.files.length > 0) {
+                fileName.textContent = "Selected: " + file.files[0].name;
+            } else {
+                fileName.textContent = "No file selected yet.";
+            }
+        });
+
+        // Demonstrate form submission without sending data
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            message.textContent =
+                "Nice work! This is a practice form, so no data was sent.";
+        });
+
+        // Reset the visual elements too
+        form.addEventListener("reset", function () {
+            setTimeout(function () {
+                updateProgress();
+                rangeValue.textContent = range.value;
+                fileName.textContent = "No file selected yet.";
+                message.textContent = "";
+
+                document.documentElement.style.setProperty(
+                    "--accent",
+                    color.value
+                );
+
+                password.type = "password";
+                togglePassword.textContent = "Show";
+                togglePassword.setAttribute("aria-label", "Show password");
+            }, 0);
+        });
+
+        updateProgress();
+    </script>
+</body>
+</html>
